@@ -1,10 +1,16 @@
-# Hebrew Customer Service Call Simulation
+# Hebrew Customer Service Conversation System
 
-A complete CrewAI project that simulates Hebrew customer cancellation calls using multiple AI agents for realistic conversation flow.
+A comprehensive Hebrew customer service system with real-time voice and text-based conversation capabilities, featuring intelligent intent detection and contextual responses.
 
 ## Overview
 
-This project implements a sophisticated customer service simulation where a Hebrew-speaking customer attempts to cancel their TV subscription while interacting with a customer service representative. The system uses multiple specialized agents to handle different aspects of the conversation:
+This project provides multiple ways to interact with a Hebrew customer service system:
+
+1. **Real-Time Text Chat** (`Real-Time.py`) - Interactive text-based conversations
+2. **Voice-Based System** (`local_call.py`) - Real-time voice conversations with speech recognition and TTS
+3. **Full CrewAI Flow** (`main.py`) - Complete multi-agent conversation simulation
+
+The system uses specialized agents and services to handle different aspects of Hebrew conversation:
 
 - **NikudAgent**: Processes Hebrew text with vowel points (nikud) for accurate pronunciation
 - **TTSAgent**: Converts Hebrew text to speech using Chatterbox
@@ -17,14 +23,25 @@ This project implements a sophisticated customer service simulation where a Hebr
 
 ## Features
 
-- ✅ Complete Hebrew language support with nikud processing
-- ✅ Realistic conversation flow with personality-driven responses
-- ✅ Token budget management with automatic summarization
-- ✅ PII detection and sanitization
-- ✅ Comprehensive logging and transcription
-- ✅ Audio file generation and processing
+### Core Capabilities
+- ✅ **Hebrew Intent Detection** - Understands cancellation, status checks, help requests, greetings
+- ✅ **Context-Aware Responses** - Maintains conversation state and provides relevant responses
+- ✅ **Multiple Interaction Modes** - Text chat, voice conversation, or full simulation
+- ✅ **Real-Time Processing** - Immediate responses with 30-second timeout handling
+- ✅ **Natural Conversation Flow** - Contextual greetings, confirmations, and follow-ups
+
+### Hebrew Language Support
+- ✅ Complete Hebrew language processing with nikud (vowel marks)
+- ✅ Hebrew speech recognition and text-to-speech
+- ✅ Hebrew intent detection and response generation
+- ✅ Bilingual exit commands (English and Hebrew)
+
+### Technical Features
+- ✅ Mock server integration for development/testing
+- ✅ Audio file generation and management
+- ✅ Comprehensive logging and session saving
 - ✅ Fallback mechanisms for service failures
-- ✅ Configurable guardrails and safety limits
+- ✅ Token monitoring and conversation management
 
 ## Architecture
 
@@ -160,15 +177,184 @@ Whisper will be installed automatically with the requirements. For better perfor
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
 ```
 
-## Usage
+## Quick Start
 
-### Quick Start Demo
+### 1. Start Mock Servers (Required)
 
+First, start the required mock servers:
+
+```bash
+# Windows
+run_servers.bat
+
+# Unix/Linux/Mac  
+./run_servers.sh
+
+# Or manually:
+python servers/phonikud_server.py &
+python servers/chatterbox_server.py &
+```
+
+### 2. Choose Your Interaction Mode
+
+#### Option A: Real-Time Text Chat (Recommended)
+```bash
+python Real-Time.py
+```
+- Interactive text-based Hebrew conversation
+- Intelligent intent detection and contextual responses
+- Session saving and conversation history
+- Commands: `quit`, `exit`, `status`, `history`
+
+#### Option B: Voice-Based Conversation
+```bash
+python local_call.py
+```
+- Real-time voice conversation with speech recognition
+- Hebrew text-to-speech responses
+- 30-second listening timeout
+- Voice commands: "exit", "quit", "יציאה", "להתראות"
+
+#### Option C: Full CrewAI Simulation
 ```bash
 python main.py
 ```
+- Complete multi-agent conversation simulation
+- Automatic audio generation and merging
+- Comprehensive logging and analysis
 
-This runs a complete conversation simulation with default settings.
+## Usage Examples
+
+### Real-Time Text Chat
+
+```
+🎯 INTERACTIVE HEBREW CUSTOMER SERVICE
+==================================================
+Type your questions/requests and get Hebrew CSR responses!
+Commands:
+  'quit' or 'exit' - End session
+  'status' - Check service status
+  'history' - Show conversation history
+==================================================
+
+[Turn 1]
+You: אני רוצה לבטל את המנוי שלי
+🤖 Processing your request...
+
+CSR Response:
+Intent: cancel_subscription
+Hebrew: שלום! הבנתי שאתה רוצה לבטל את המנוי. האם תרצה שאבצע זאת עכשיו?
+Nikud:  שָׁלוֹם! הֵבַנְתִּי שֶׁאַתָּה רוֹצֶה לְבַטֵּל אֶת הַמְּנוֹי. הַאִם תִּרְצֶה שֶׁאֲבַצֵּעַ זֹאת עַכְשָׁיו?
+Tokens: 0
+💾 Audio file saved: csr_turn_01_hebrew_female_abc123.wav
+   (Audio playback disabled - focusing on text conversation)
+
+[Turn 2]
+You: כן
+🤖 Processing your request...
+
+CSR Response:
+Intent: confirm
+Hebrew: המנוי בוטל בהצלחה. תקבל אישור במייל תוך 24 שעות. יש עוד משהו שאני יכול לעזור בו?
+```
+
+### Voice Conversation
+
+```
+🎯 LOCAL CUSTOMER CARE BOT
+============================================================
+Welcome to the Hebrew Customer Service Simulation!
+• Speak into your microphone to interact
+• Say 'exit' or 'quit' to end the conversation
+• Make sure your mock servers are running on ports 8000 and 8001
+============================================================
+
+--- Turn 1 ---
+🎤 Listening... (you have 30 seconds to speak)
+🔄 Processing speech...
+👤 You said: שלום, אני רוצה לבטל את המנוי שלי
+
+🤖 Agent says: שלום! הבנתי שאתה רוצה לבטל את המנוי. האם תרצה שאבצע זאת עכשיו?
+```
+
+## Intent Detection & Conversation Flow
+
+The system intelligently detects user intents and provides contextual responses:
+
+### Supported Intents
+
+| Intent | Hebrew Keywords | Example Response |
+|--------|----------------|------------------|
+| **Cancel Subscription** | בטל, ביטול, מנוי, לסגור | "שלום! הבנתי שאתה רוצה לבטל את המנוי..." |
+| **Check Status** | סטטוס, מצב, חשבון, מידע | "שלום! אני בודק את מצב החשבון שלך..." |
+| **Request Help** | עזרה, בעיה, תמיכה | "שלום! אני כאן לעזור! ספר לי מה הבעיה..." |
+| **Greeting** | שלום, היי, בוקר טוב | "שלום! איך אני יכול לעזור לך היום?" |
+| **Confirmation** | כן, בסדר, אוקיי, בטח | "המנוי בוטל בהצלחה. תקבל אישור במייל..." |
+| **Decline** | לא, לא רוצה, לא מעוניין | "בסדר, לא בעיה. יש משהו אחר שאני יכול לעזור בו?" |
+
+### Exit Commands
+
+The system recognizes multiple exit commands in both languages:
+
+**English**: `exit`, `quit`, `bye`, `goodbye`, `stop`, `end`, `finish`
+**Hebrew**: `יציאה`, `להתראות`, `סיום`, `עצור`, `תודה ולהתראות`, `בי`
+
+### Conversation Context
+
+The system maintains conversation state and provides contextual responses:
+
+```
+User: אני רוצה לבטל את המנוי שלי
+Agent: שלום! הבנתי שאתה רוצה לבטל את המנוי. האם תרצה שאבצע זאת עכשיו?
+
+User: כן
+Agent: המנוי בוטל בהצלחה. תקבל אישור במייל תוך 24 שעות. יש עוד משהו שאני יכול לעזור בו?
+
+User: לא תודה
+Agent: בסדר, לא בעיה. יש משהו אחר שאני יכול לעזור בו?
+
+User: להתראות
+Agent: תודה רבה על הפנייה! יום טוב!
+```
+
+### Listen to Generated Audio
+
+After running the conversation, you can listen to the audio in several ways:
+
+#### Option 1: Play Complete Merged Conversation (Recommended)
+```bash
+python play_conversation_audio.py
+```
+This plays the complete conversation with both Hebrew male voice (client) and Hebrew female voice (CSR), including audio markers.
+
+#### Option 2: Open Audio File Directly
+```bash
+# Windows
+start output\conversation_complete_conv_YYYYMMDD_HHMMSS_YYYYMMDD_HHMMSS.wav
+
+# macOS
+open output/conversation_complete_conv_YYYYMMDD_HHMMSS_YYYYMMDD_HHMMSS.wav
+
+# Linux
+xdg-open output/conversation_complete_conv_YYYYMMDD_HHMMSS_YYYYMMDD_HHMMSS.wav
+```
+
+#### Option 3: Manual Audio Merging
+```bash
+# Merge latest conversation
+python merge_conversation_audio.py
+
+# Merge specific conversation by ID
+python merge_conversation_audio.py conv_20241213_143022
+```
+
+### Audio Features
+- **Male Voice**: Hebrew client (customer) - `he-IL-AvriNeural`
+- **Female Voice**: Hebrew CSR (support agent) - `he-IL-HilaNeural`
+- **Audio Markers**: 
+  - Single beep = Client speaking
+  - Double beep = CSR speaking
+- **Complete Conversations**: All turns merged into one audio file
 
 ### Custom Configuration
 
